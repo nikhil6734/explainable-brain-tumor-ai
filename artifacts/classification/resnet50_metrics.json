@@ -1,0 +1,104 @@
+{
+  "accuracy": 0.7925,
+  "precision_macro": 0.785960369412722,
+  "recall_macro": 0.7925000000000001,
+  "f1_macro": 0.7774084629663176,
+  "f1_weighted": 0.7774084629663176,
+  "roc_auc_ovr": 0.9368083333333334,
+  "confusion_matrix": [
+    [
+      85,
+      11,
+      3,
+      1
+    ],
+    [
+      23,
+      44,
+      19,
+      14
+    ],
+    [
+      2,
+      2,
+      95,
+      1
+    ],
+    [
+      3,
+      3,
+      1,
+      93
+    ]
+  ],
+  "classification_report": {
+    "Glioma": {
+      "precision": 0.7522123893805309,
+      "recall": 0.85,
+      "f1-score": 0.7981220657276995,
+      "support": 100.0
+    },
+    "Meningioma": {
+      "precision": 0.7333333333333333,
+      "recall": 0.44,
+      "f1-score": 0.55,
+      "support": 100.0
+    },
+    "No Tumor": {
+      "precision": 0.8050847457627118,
+      "recall": 0.95,
+      "f1-score": 0.8715596330275229,
+      "support": 100.0
+    },
+    "Pituitary": {
+      "precision": 0.8532110091743119,
+      "recall": 0.93,
+      "f1-score": 0.8899521531100478,
+      "support": 100.0
+    },
+    "accuracy": 0.7925,
+    "macro avg": {
+      "precision": 0.785960369412722,
+      "recall": 0.7925000000000001,
+      "f1-score": 0.7774084629663176,
+      "support": 400.0
+    },
+    "weighted avg": {
+      "precision": 0.7859603694127218,
+      "recall": 0.7925,
+      "f1-score": 0.7774084629663176,
+      "support": 400.0
+    }
+  },
+  "num_samples": 400,
+  "arch": "resnet50",
+  "class_names": [
+    "Glioma",
+    "Meningioma",
+    "No Tumor",
+    "Pituitary"
+  ],
+  "split_stats": {
+    "train": {
+      "Glioma": 100,
+      "Meningioma": 100,
+      "No Tumor": 100,
+      "Pituitary": 100
+    },
+    "val": {
+      "Glioma": 18,
+      "Meningioma": 18,
+      "No Tumor": 18,
+      "Pituitary": 18
+    },
+    "test": {
+      "Glioma": 100,
+      "Meningioma": 100,
+      "No Tumor": 100,
+      "Pituitary": 100
+    }
+  },
+  "training_seconds": 171.08,
+  "epochs": 3,
+  "fine_tune_mode": "top_block"
+}

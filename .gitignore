@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment
+.env
+
+# Large datasets & trained weights (do not commit raw datasets or large checkpoints)
+data/raw/
+data/processed/
+backend/models/*.pth
+backend/models/*.pt
+original_repo/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+
+# OS / IDE / Personal Reports
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+Internship_Report.*
+Internship_Presentation.*

@@ -1,0 +1,24 @@
+# Core Deep Learning
+torch>=2.5.0
+torchvision>=0.20.0
+numpy>=1.26.0
+pillow>=10.0.0
+opencv-python-headless>=4.9.0
+scikit-learn>=1.5.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+h5py>=3.10.0
+
+# FastAPI Backend
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-multipart>=0.0.9
+pydantic>=2.7.0
+pydantic-settings>=2.2.0
+
+# Dataset / Notebooks / Testing
+huggingface_hub>=0.25.0
+requests>=2.31.0
+pytest>=8.0.0
+httpx>=0.27.0
+nbformat>=5.10.0
