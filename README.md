@@ -95,35 +95,35 @@ Starting from the basic Flask classification script in [`shsarv/Machine-Learning
 See [data/README.md](data/README.md) for full download instructions.
 
 - **Classification (`Cayanaaa/BrainTumorDatasets` — multiclass config on Hugging Face, derived from Masoud Nickparvar's Kaggle Brain Tumor MRI Dataset):**
-  - **Total available:** 7,023 MRI images across 4 classes (`Glioma`, `Meningioma`, `No Tumor`, `Pituitary`).
+  - **Total dataset:** 7,023 MRI images across 4 classes (`Glioma`, `Meningioma`, `No Tumor`, `Pituitary`).
   - **Preprocessing:** Converted to RGB, resized to `224 × 224`, normalized with ImageNet mean/std, with training augmentations limited to horizontal flips, `±15°` rotation, and mild brightness/contrast jitter.
-  - **CPU Lightweight Run Used for Current Checkpoint:** Stratified subset of `400` training images (`100` per class), `72` validation images (`18` per class), and `400` held-out test images (`100` per class).
+  - **Full-Dataset Split Used for Active Checkpoint:** Entire `Training` split (`5,712`) divided deterministically via `StratifiedShuffleSplit` into `4,855` training and `857` validation images, evaluated on all `1,311` held-out `Testing` images.
 - **Segmentation ([Jun Cheng Brain Tumor Dataset, Figshare DOI: 10.6084/m9.figshare.1512427](https://figshare.com/articles/dataset/brain_tumor_dataset/1512427)):**
   - **Format:** 2D T1-weighted contrast-enhanced MRI slices (`512 × 512`) with `cjdata.tumorMask` binary masks and `cjdata.PID` patient IDs.
-  - **Extracted Subset:** Parts 1 & 2 (`1,532` slices).
-  - **CPU Lightweight Run Used for Current Checkpoint:** `300` slices across `130` unique patients split via patient-level `GroupShuffleSplit` (`208` train / `46` val / `46` test) at `128 × 128` resolution so slices from the same patient never cross splits.
+  - **Extracted Dataset:** Parts 1 & 2 (`1,532` slices across `163` unique patients).
+  - **Full Patient-Level Split Used for Active Checkpoint:** All `1,532` slices partitioned via `GroupShuffleSplit` on `patient_id` (`1,098` train / `208` val / `226` test) at `128 × 128` resolution so slices from the same patient never cross splits.
 
 ---
 
 ## Models & Explainability
 
 - **ResNet50 (Classification Baseline):** Pretrained ImageNet backbone with `layer4` and a custom `512`-unit `ReLU` + `Dropout(0.4)` head fine-tuned via `AdamW` and class-weighted cross-entropy loss. Residual skip connections mitigate vanishing gradients and preserve spatial features for Grad-CAM.
-- **DenseNet121 (Comparison Architecture):** Supported in [`backend/ml/classification/model.py`](backend/ml/classification/model.py) and [`backend/ml/classification/compare.py`](backend/ml/classification/compare.py) for feature-reuse comparison (`Macro F1` selection criterion). *Not trained in this CPU-only lightweight run; marked unavailable rather than fabricated.*
+- **DenseNet121 (Comparison Architecture):** Supported in [`backend/ml/classification/model.py`](backend/ml/classification/model.py) and [`backend/ml/classification/compare.py`](backend/ml/classification/compare.py) for feature-reuse comparison (`Macro F1` selection criterion). *Not trained in this CPU run; marked unavailable rather than fabricated.*
 - **Grad-CAM:** Extracts activations and gradients from `model.layer4[-1]` during inference, computes channel-wise global-average-pooled gradient weights, applies `ReLU`, and overlays the normalized heatmap onto the original MRI scan.
-- **2D U-Net (Segmentation):** Symmetric 4-level encoder–decoder with skip connections (`base_channels=16` in lightweight CPU mode; `32` default), trained with combined `0.5 * BCEWithLogitsLoss + 0.5 * SoftDiceLoss`.
+- **2D U-Net (Segmentation):** Symmetric 4-level encoder–decoder with skip connections (`base_channels=32`), trained with combined `0.5 * BCEWithLogitsLoss + 0.5 * SoftDiceLoss`.
 
 ---
 
 ## Evaluation Results
 
-All metrics below are measured directly on the held-out test sets after training (no fabricated numbers):
+All metrics below are measured directly on the held-out test sets after full-dataset training (no fabricated numbers):
 
-### Classification (Test Set: 400 Stratified MRI Scans)
+### Classification (Test Set: All 1,311 Held-Out MRI Scans)
 
 | Model | Accuracy | Macro Precision | Macro Recall | Macro F1 | OvR ROC-AUC | Status |
 |---|---|---|---|---|---|---|
-| **ResNet50** (3 epochs, lightweight CPU subset) | 0.7925 | 0.7860 | 0.7925 | 0.7774 | 0.9368 | Trained & Active |
-| **DenseNet121** | — | — | — | — | — | Not trained (skipped for CPU speed; script ready) |
+| **ResNet50** (4 epochs, full 4,855 train / 857 val / 1,311 test) | 0.9733 | 0.9728 | 0.9719 | 0.9722 | 0.9956 | Trained & Active |
+| **DenseNet121** | — | — | — | — | — | Not trained (script ready in `compare.py`) |
 
 Generated plots:
 - [`artifacts/classification/training_curves.png`](artifacts/classification/training_curves.png)
@@ -134,11 +134,11 @@ Generated plots:
 ![ResNet50 Confusion Matrix](artifacts/classification/confusion_matrix.png)
 ![ResNet50 ROC Curve](artifacts/classification/roc_curve.png)
 
-### Segmentation (Held-Out Patient Split: 46 MRI Slices)
+### Segmentation (Held-Out Patient Split: 226 MRI Slices)
 
 | Model | Dice Score | IoU (Jaccard) | Loss (Dice + BCE) | Resolution |
 |---|---|---|---|---|
-| **2D U-Net** (8 epochs, 300-slice subset, 130 patients) | 0.5043 | 0.3927 | 0.6669 | 128 × 128 |
+| **2D U-Net** (10 epochs, full 1,532 slices, 163 patients, `base_channels=32`) | 0.5831 | 0.4937 | 0.3155 | 128 × 128 |
 
 Generated plots:
 - [`artifacts/segmentation/training_curves.png`](artifacts/segmentation/training_curves.png)
@@ -201,6 +201,6 @@ docker compose up --build
 ## Limitations
 
 - **Research/Educational Tool Only:** Predictions, Grad-CAM heatmaps, and segmentation masks must never be used for clinical diagnosis or treatment planning.
-- **CPU Subset Constraints:** The included checkpoints were trained in lightweight CPU mode (`400` classification train images / `3` epochs; `300` segmentation slices / `8` epochs at `128 × 128`) rather than full multi-epoch GPU training.
+- **Compute Constraints:** Trained on CPU (`128 × 128` U-Net input resolution and `top_block` ResNet50 fine-tuning); higher U-Net resolution (`256 × 256`) and longer multi-model comparisons are supported via CLI flags on GPU.
 - **2D Area vs. Physical Volume:** Tumor area is reported in **2D pixels** on the uploaded image because standard `.jpg`/`.png` uploads lack volumetric voxel spacing (`mm³`).
 - **Modality & Domain Generalization:** Models were trained on curated 2D MRI slices and may not generalize to other imaging modalities (CT, PET) or external scanner protocols.

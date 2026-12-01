@@ -1,76 +1,76 @@
 {
-  "accuracy": 0.7925,
-  "precision_macro": 0.785960369412722,
-  "recall_macro": 0.7925000000000001,
-  "f1_macro": 0.7774084629663176,
-  "f1_weighted": 0.7774084629663176,
-  "roc_auc_ovr": 0.9368083333333334,
+  "accuracy": 0.973302822273074,
+  "precision_macro": 0.9727908515624778,
+  "recall_macro": 0.9718936092955701,
+  "f1_macro": 0.9722071824464515,
+  "f1_weighted": 0.9733307970310877,
+  "roc_auc_ovr": 0.9956409385471473,
   "confusion_matrix": [
     [
-      85,
-      11,
-      3,
+      283,
+      16,
+      0,
       1
     ],
     [
-      23,
-      44,
-      19,
-      14
-    ],
-    [
-      2,
-      2,
-      95,
+      5,
+      294,
+      6,
       1
     ],
     [
-      3,
-      3,
       1,
-      93
+      3,
+      401,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      298
     ]
   ],
   "classification_report": {
     "Glioma": {
-      "precision": 0.7522123893805309,
-      "recall": 0.85,
-      "f1-score": 0.7981220657276995,
-      "support": 100.0
+      "precision": 0.9792387543252595,
+      "recall": 0.9433333333333334,
+      "f1-score": 0.9609507640067911,
+      "support": 300.0
     },
     "Meningioma": {
-      "precision": 0.7333333333333333,
-      "recall": 0.44,
-      "f1-score": 0.55,
-      "support": 100.0
+      "precision": 0.9333333333333333,
+      "recall": 0.9607843137254902,
+      "f1-score": 0.9468599033816425,
+      "support": 306.0
     },
     "No Tumor": {
-      "precision": 0.8050847457627118,
-      "recall": 0.95,
-      "f1-score": 0.8715596330275229,
-      "support": 100.0
+      "precision": 0.9852579852579852,
+      "recall": 0.9901234567901235,
+      "f1-score": 0.9876847290640394,
+      "support": 405.0
     },
     "Pituitary": {
-      "precision": 0.8532110091743119,
-      "recall": 0.93,
-      "f1-score": 0.8899521531100478,
-      "support": 100.0
+      "precision": 0.9933333333333333,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.9933333333333333,
+      "support": 300.0
     },
-    "accuracy": 0.7925,
+    "accuracy": 0.973302822273074,
     "macro avg": {
-      "precision": 0.785960369412722,
-      "recall": 0.7925000000000001,
-      "f1-score": 0.7774084629663176,
-      "support": 400.0
+      "precision": 0.9727908515624778,
+      "recall": 0.9718936092955701,
+      "f1-score": 0.9722071824464515,
+      "support": 1311.0
     },
     "weighted avg": {
-      "precision": 0.7859603694127218,
-      "recall": 0.7925,
-      "f1-score": 0.7774084629663176,
-      "support": 400.0
+      "precision": 0.9736087798070647,
+      "recall": 0.973302822273074,
+      "f1-score": 0.9733307970310877,
+      "support": 1311.0
     }
   },
-  "num_samples": 400,
+  "num_samples": 1311,
   "arch": "resnet50",
   "class_names": [
     "Glioma",
@@ -80,25 +80,25 @@
   ],
   "split_stats": {
     "train": {
-      "Glioma": 100,
-      "Meningioma": 100,
-      "No Tumor": 100,
-      "Pituitary": 100
+      "Glioma": 1123,
+      "Meningioma": 1138,
+      "No Tumor": 1356,
+      "Pituitary": 1238
     },
     "val": {
-      "Glioma": 18,
-      "Meningioma": 18,
-      "No Tumor": 18,
-      "Pituitary": 18
+      "Glioma": 198,
+      "Meningioma": 201,
+      "No Tumor": 239,
+      "Pituitary": 219
     },
     "test": {
-      "Glioma": 100,
-      "Meningioma": 100,
-      "No Tumor": 100,
-      "Pituitary": 100
+      "Glioma": 300,
+      "Meningioma": 306,
+      "No Tumor": 405,
+      "Pituitary": 300
     }
   },
-  "training_seconds": 171.08,
-  "epochs": 3,
+  "training_seconds": 3016.9,
+  "epochs": 4,
   "fine_tune_mode": "top_block"
 }

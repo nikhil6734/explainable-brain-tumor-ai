@@ -1,16 +1,16 @@
 {
   "model": "UNet",
-  "base_channels": 16,
+  "base_channels": 32,
   "image_size": 128,
-  "epochs": 8,
-  "training_seconds": 131.06,
+  "epochs": 10,
+  "training_seconds": 1832.82,
   "split_stats": {
-    "train": 208,
-    "val": 46,
-    "test": 46,
-    "unique_patients": 130
+    "train": 1098,
+    "val": 208,
+    "test": 226,
+    "unique_patients": 163
   },
-  "test_loss": 0.6669,
-  "dice_score": 0.5043,
-  "iou_score": 0.3927
+  "test_loss": 0.3155,
+  "dice_score": 0.5831,
+  "iou_score": 0.4937
 }
